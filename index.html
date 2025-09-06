@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vital Health - Modern Hospital Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0077b6;
+      --primary-dark: #005a87;
+      --primary-light: #00b4d8;
+      --secondary: #e63946;
+      --accent: #ff9e1a;
+      --light: #f7f9fc;
+      --dark: #1a1a1a;
+      --gray: #6c757d;
+      --success: #2a9d8f;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+      --border-radius: 1rem;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 0.7rem 5%;
+      box-shadow: var(--shadow-md);
+    }
+
+    header .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header .logo i {
+      color: var(--secondary);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--dark);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover:after {
+      width: 100%;
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--white);
+      z-index: 1001;
+      padding: 2rem;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      transition: right 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mobile-nav.active {
+      right: 0;
+    }
+
+    .close-nav {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    .mobile-nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--dark);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+      transition: var(--transition);
+    }
+
+    .mobile-nav a:hover {
+      color: var(--primary);
+      padding-left: 0.5rem;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 5rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.1;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="%23ffffff" stroke-width="2" fill="none" /></svg>');
+      background-size: 200px;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { background-position: 0 0; }
+      100% { background-position: 200px 200px; }
+    }
+
+    .cta {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta button {
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cta .primary {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta .primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta .secondary {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .cta .secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .cta .tertiary {
+      background: var(--secondary);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta .tertiary:hover {
+      background: #d32f2f;
+      transform: translateY(-3px);
+    }
+
+    /* Stats Section */
+    .stats {
+      background: var(--primary-light);
+      color: var(--white);
+      padding: 2.5rem 1rem;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    /* Sections Common Styles */
+    section {
+      padding: 4rem 1.2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: var(--primary);
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary-light);
+      border-radius: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      color: var(--gray);
+    }
+
+    /* Services Section */
+    .services .grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 0;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .card:hover:before {
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .card:hover i {
+      color: var(--primary-light);
+      transform: scale(1.1);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+    }
+
+    .card .learn-more {
+      margin-top: auto;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .card .learn-more:hover {
+      gap: 0.8rem;
+      color: var(--primary-light);
+    }
+
+    /* About Section */
+    .about {
+      background: var(--white);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      padding-right: 0;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .about-feature i {
+      color: var(--success);
+      font-size: 1.2rem;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 300px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Features Section */
+    .features .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--white);
+    }
+
+    .testimonials-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonial-cards {
+      display: flex;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    .testimonial-card {
+      flex: 0 0 calc(100% - 2rem);
+      background: var(--light);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-text {
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .testimonial-text:before {
+      content: '"';
+      position: absolute;
+      left: 0;
+      top: -1rem;
+      font-size: 4rem;
+      color: var(--primary-light);
+      opacity: 0.3;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: auto;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .author-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .author-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .author-title {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .testimonial-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-nav button {
+      background: var(--primary-light);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .testimonial-nav button:hover {
+      background: var(--primary);
+    }
+
+    /* Doctors Section */
+    .doctors {
+      background: var(--light);
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .doctor-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .doctor-image {
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .doctor-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .doctor-card:hover .doctor-image img {
+      transform: scale(1.05);
+    }
+
+    .doctor-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .doctor-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .doctor-specialty {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .doctor-social {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .doctor-social a {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: var(--light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .doctor-social a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* FAQ Section */
+    .faq {
+      background: var(--white);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: var(--white);
+      border: none;
+      padding: 1.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .faq-question i {
+      transition: var(--transition);
+    }
+
+    .faq-question.active i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: var(--light);
+      padding: 0 1.2rem;
+    }
+
+    .faq-answer.active {
+      max-height: 300px;
+      padding: 1.2rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(to bottom, var(--primary-light) 50%, var(--light) 50%);
+    }
+
+    .contact-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+      background: var(--primary);
+      color: var(--white);
+      padding: 2.5rem;
+    }
+
+    .contact-info-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    .contact-info-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--white);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-detail i {
+      font-size: 1.2rem;
+      width: 20px;
+    }
+
+    .contact-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .contact-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .contact-social a:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .contact-form {
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid #ddd;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,119,182,0.1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      gap: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 3rem 1rem 1.5rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-about {
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links h3,
+    .footer-newsletter h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-links h3:after,
+    .footer-newsletter h3:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--primary-light);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-links a {
+      color: var(--light);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+      gap: 0.8rem;
+    }
+
+    .footer-links a i {
+      font-size: 0.8rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .newsletter-form button {
+      background: var(--primary-light);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .newsletter-form button:hover {
+      background: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--white);
+      width: 90%;
+      max-width: 500px;
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      position: relative;
+      transform: translateY(50px);
+      transition: transform 0.4s ease;
+    }
+
+    .modal.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    /* Responsive Styles */
+    @media (min-width: 640px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .services .grid,
+      .features .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .about-features {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .testimonial-card {
+        flex: 0 0 calc(50% - 2rem);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 6rem 1.5rem;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .about-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      
+      .about-text {
+        padding-right: 1rem;
+      }
+      
+      .contact-container {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services .grid,
+      .features .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .doctors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .testimonial-card {
+        flex: 0 0 calc(33.333% - 2rem);
+      }
+      
+      .footer-content {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+      
+      .hamburger {
+        display: block;
+      }
+      
+      .cta {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+      
+      .stats-container {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+
+    /* Animation Classes */
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 1s ease forwards;
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-in-right {
+      animation: slideInRight 1s ease forwards;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Loading Animation */
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: var(--white);
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 0.5rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heartbeat"></i>
+      Vital Health
+    </div>
+    <nav class="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="close-nav" id="close-nav">
+      <i class="fas fa-times"></i>
+    </button>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 data-aos="fade-down">Your Health, Our Priority</h1>
+      <p data-aos="fade-down" data-aos-delay="200">Modern care with compassion. Advanced facilities, expert doctors, and around-the-clock support for all your healthcare needs.</p>
+      <div class="cta" data-aos="fade-up" data-aos-delay="400">
+        <button class="primary" id="appointment-btn"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+        <button class="secondary"><i class="fas fa-phone-alt"></i> Emergency Call</button>
+        <button class="tertiary"><i class="fas fa-video"></i> Virtual Visit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat-item" data-aos="fade-up">
+        <span class="stat-number" data-count="5000">0</span>
+        <span class="stat-label">Patients Treated</span>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+        <span class="stat-number" data-count="150">0</span>
+        <span class="stat-label">Expert Doctors</span>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+        <span class="stat-number" data-count="24">0</span>
+        <span class="stat-label">Hours Service</span>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+        <span class="stat-number" data-count="15">0</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <h2 class="section-title" data-aos="fade-up">Our Services</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Comprehensive healthcare services for all your medical needs with state-of-the-art technology and compassionate care.</p>
+    <div class="grid">
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-user-doctor"></i>
+        <h3>24/7 Doctors</h3>
+        <p>Expert care anytime, anywhere with our round-the-clock medical professionals.</p>
+        <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="250">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h3>Diagnostics</h3>
+        <p>State-of-the-art lab facilities for accurate and timely diagnosis.</p>
+        <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-hospital"></i>
+        <h3>Emergency</h3>
+        <p>Swift emergency response units ready to handle critical situations.</p>
+        <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="350">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h3>Cardiology</h3>
+        <p>Advanced heart care specialists providing comprehensive cardiac services.</p>
+        <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="400">
+        <i class="fa-solid fa-x-ray"></i>
+        <h3>Radiology</h3>
+        <p>High-precision imaging tools for accurate diagnosis and treatment planning.</p>
+        <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="450">
+        <i class="fa-solid fa-user-nurse"></i>
+        <h3>Nursing Care</h3>
+        <p>Compassionate nursing team dedicated to patient comfort and recovery.</p>
+        <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2 class="section-title" data-aos="fade-up">About Us</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Dedicated to excellence in healthcare with a patient-centered approach.</p>
+    <div class="about-content">
+      <div class="about-text" data-aos="fade-right">
+        <p>Vital Health is a modern hospital dedicated to patient-centered care. With experienced specialists, advanced technology, and 24/7 availability, we redefine healthcare with a focus on empathy and innovation.</p>
+        <p>Founded in 2010, we have grown to become a trusted healthcare provider in the community, offering comprehensive medical services with compassion and expertise.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Board Certified Doctors</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Advanced Technology</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Emergency Care</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Patient Support</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Health Programs</span>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Community Outreach</span>
+          </div>
+        </div>
+        <button class="submit-btn">Learn More About Us</button>
+      </div>
+      <div class="about-image" data-aos="fade-left" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Vital Health Hospital">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title" data-aos="fade-up">Why Choose Vital Health?</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Experience the difference with our patient-focused approach to healthcare.</p>
+    <div class="grid">
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-shield-heart"></i>
+        <h3>Trusted Care</h3>
+        <p>Millions of patients trust us every year for world-class treatment and compassionate care.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="250">
+        <i class="fa-solid fa-ambulance"></i>
+        <h3>Quick Response</h3>
+        <p>Emergency ambulances with GPS tracking and real-time updates for immediate care.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-laptop-medical"></i>
+        <h3>Telehealth</h3>
+        <p>Consult with top doctors from the comfort of your home through secure video visits.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="350">
+        <i class="fa-solid fa-syringe"></i>
+        <h3>Vaccinations</h3>
+        <p>Comprehensive immunization programs for all age groups to keep you and your family protected.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section id="doctors" class="doctors">
+    <h2 class="section-title" data-aos="fade-up">Our Medical Experts</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Meet our team of dedicated healthcare professionals.</p>
+    <div class="doctors-grid">
+      <div class="doctor-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="doctor-image">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dr. Sarah Johnson">
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">Dr. Sarah Johnson</h3>
+          <p class="doctor-specialty">Cardiologist</p>
+          <p>15+ years of experience in cardiac care and preventive cardiology.</p>
+          <div class="doctor-social">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="doctor-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="doctor-image">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dr. Michael Chen">
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">Dr. Michael Chen</h3>
+          <p class="doctor-specialty">Neurologist</p>
+          <p>Specialized in neurological disorders and innovative treatment approaches.</p>
+          <div class="doctor-social">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="doctor-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="doctor-image">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dr. Amanda Rodriguez">
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">Dr. Amanda Rodriguez</h3>
+          <p class="doctor-specialty">Pediatrician</p>
+          <p>Dedicated to children's health and wellness with a compassionate approach.</p>
+          <div class="doctor-social">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials">
+    <h2 class="section-title" data-aos="fade-up">What Our Patients Say</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Read about the experiences of our patients and their journey to better health.</p>
+    <div class="testimonials-container">
+      <div class="testimonial-cards" id="testimonial-cards">
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial-text">
+            <p>Vital Health saved my life with their quick emergency response and excellent doctors. The care I received was exceptional from start to finish.</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">JM</div>
+            <div class="author-details">
+              <span class="author-name">John Matthews</span>
+              <span class="author-title">Patient</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="testimonial-text">
+            <p>The staff were so kind and supportive during my surgery. I felt cared for every step of the way. Thank you for making a difficult time easier.</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">SK</div>
+            <div class="author-details">
+              <span class="author-name">Sarah Kim</span>
+              <span class="author-title">Patient</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonial-text">
+            <p>I've been coming to Vital Health for years. The doctors take time to listen and the facilities are always clean and modern. Highly recommend!</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">RD</div>
+            <div class="author-details">
+              <span class="author-name">Robert Davis</span>
+              <span class="author-title">Patient</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-nav">
+        <button id="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+        <button id="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <h2 class="section-title" data-aos="fade-up">Frequently Asked Questions</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Find answers to common questions about our services and policies.</p>
+    <div class="faq-container">
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+        <button class="faq-question">Do you accept insurance? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Yes, we work with most major insurance providers. Please contact our billing department to verify if your specific insurance plan is accepted. We also offer flexible payment plans for patients without insurance.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
+        <button class="faq-question">Do you offer online consultations? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Yes, our telehealth services are available 24/7. You can schedule a virtual visit with our doctors through our patient portal or by calling our appointment line. We offer video and phone consultations for many medical concerns.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+        <button class="faq-question">Where are you located? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>We are centrally located with easy transport access. Our main campus is at 123 Medical Center Drive, with satellite locations throughout the city. Free parking is available at all our facilities.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="350">
+        <button class="faq-question">How do I get my test results? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Test results are typically available within 24-48 hours through our secure patient portal. For sensitive results, your doctor will contact you directly to discuss them and answer any questions you may have.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2 class="section-title" data-aos="fade-up">Get in Touch</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">We're here to answer your questions and help you with your healthcare needs.</p>
+    <div class="contact-container" data-aos="fade-up" data-aos-delay="200">
+      <div class="contact-info">
+        <h3 class="contact-info-title">Contact Information</h3>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Medical Center Drive, Healthcare City, HC 12345</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-phone-alt"></i>
+            <span>(555) 123-4567</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <span>info@vitalhealth.com</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-clock"></i>
+            <span>Open 24/7</span>
+          </div>
+        </div>
+        <div class="contact-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="Subject" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="form-submit-btn">
+            <span class="btn-text">Send Message</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fas fa-heartbeat"></i>
+          Vital Health
+        </div>
+        <p class="footer-about">Providing quality healthcare with compassion and excellence since 2010. Your health is our priority.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#doctors"><i class="fas fa-chevron-right"></i> Doctors</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Diagnostics</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Surgery</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Pediatrics</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Newsletter</h3>
+        <p>Subscribe to our newsletter for health tips and updates.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your Email Address">
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Vital Health Hospital. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" id="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Appointment Modal -->
+  <div class="modal" id="appointment-modal">
+    <div class="modal-content">
+      <button class="close-modal" id="close-modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <h3 class="modal-title">Book an Appointment</h3>
+      <form>
+        <div class="form-group">
+          <label for="appointment-name">Full Name</label>
+          <input type="text" id="appointment-name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="appointment-email">Email Address</label>
+          <input type="email" id="appointment-email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <label for="appointment-phone">Phone Number</label>
+          <input type="tel" id="appointment-phone" placeholder="Your Phone" required>
+        </div>
+        <div class="form-group">
+          <label for="appointment-service">Service</label>
+          <select id="appointment-service" required>
+            <option value="">Select a Service</option>
+            <option value="general">General Consultation</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="neurology">Neurology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="emergency">Emergency Care</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="appointment-date">Preferred Date</label>
+          <input type="date" id="appointment-date" required>
+        </div>
+        <div class="form-group">
+          <label for="appointment-message">Message (Optional)</label>
+          <textarea id="appointment-message" rows="3" placeholder="Any specific requests or details"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Book Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      offset: 100,
+      once: true
+    });
+
+    // DOM Content Loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile Navigation
+      const hamburger = document.getElementById('hamburger');
+      const mobileNav = document.getElementById('mobile-nav');
+      const closeNav = document.getElementById('close-nav');
+      const overlay = document.getElementById('overlay');
+      
+      hamburger.addEventListener('click', function() {
+        mobileNav.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeNav.addEventListener('click', function() {
+        mobileNav.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+      
+      overlay.addEventListener('click', function() {
+        mobileNav.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Mobile nav links
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileNav.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        });
+      });
+      
+      // Header scroll effect
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+      
+      // Back to top button
+      const backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 500) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+      
+      backToTop.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // FAQ Accordion
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+          this.classList.toggle('active');
+          const answer = this.nextElementSibling;
+          answer.classList.toggle('active');
+        });
+      });
+      
+      // Testimonial Carousel
+      const testimonialCards = document.getElementById('testimonial-cards');
+      const testimonialPrev = document.getElementById('testimonial-prev');
+      const testimonialNext = document.getElementById('testimonial-next');
+      let currentTestimonial = 0;
+      
+      testimonialNext.addEventListener('click', function() {
+        currentTestimonial = (currentTestimonial + 1) % 3;
+        updateTestimonial();
+      });
+      
+      testimonialPrev.addEventListener('click', function() {
+        currentTestimonial = (currentTestimonial - 1 + 3) % 3;
+        updateTestimonial();
+      });
+      
+      function updateTestimonial() {
+        testimonialCards.scrollTo({
+          left: testimonialCards.children[currentTestimonial].offsetLeft,
+          behavior: 'smooth'
+        });
+      }
+      
+      // Appointment Modal
+      const appointmentBtn = document.getElementById('appointment-btn');
+      const appointmentModal = document.getElementById('appointment-modal');
+      const closeModal = document.getElementById('close-modal');
+      
+      appointmentBtn.addEventListener('click', function() {
+        appointmentModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeModal.addEventListener('click', function() {
+        appointmentModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Form submission
+      const contactForm = document.getElementById('contact-form');
+      const formSubmitBtn = document.getElementById('form-submit-btn');
+      const btnText = formSubmitBtn.querySelector('.btn-text');
+      
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Simulate form submission
+        btnText.textContent = 'Sending...';
+        formSubmitBtn.disabled = true;
+        
+        setTimeout(function() {
+          alert('Your message has been sent successfully!');
+          contactForm.reset();
+          btnText.textContent = 'Send Message';
+          formSubmitBtn.disabled = false;
+        }, 2000);
+      });
+      
+      // Animated stats counter
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const statsSection = document.querySelector('.stats');
+      let counted = false;
+      
+      function animateStats() {
+        if (counted) return;
+        
+        const windowHeight = window.innerHeight;
+        const elementTop = statsSection.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+          statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-count'));
+            const duration = 2000; // in ms
+            const step = Math.ceil(target / (duration / 16)); // 60fps
+            let current = 0;
+            
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                clearInterval(timer);
+                stat.textContent = target;
+              } else {
+                stat.textContent = current;
+              }
+            }, 16);
+          });
+          
+          counted = true;
+        }
+      }
+      
+      window.addEventListener('scroll', animateStats);
+      // Trigger on load if stats are already in view
+      animateStats();
+    });
+  </script>
+</body>
+</html>
